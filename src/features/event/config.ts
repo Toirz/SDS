@@ -8,11 +8,11 @@ const dates = {
   workshopOne: "2027-01-16",
   workshopTwo: "2027-01-23",
   start: "2027-01-30",
-  submissionDeadline: "2027-02-09",
-  finalistsAnnounced: "2027-02-15",
+  submissionDeadline: "2027-02-05",
+  finalistsAnnounced: "2027-02-12",
   end: "2027-02-20",
 };
-const prizeAmount = "2,100";
+const prizeAmount = "2,800";
 
 export const event: EventConfig = {
   name: "NUS SDS Datathon 2027",
@@ -45,9 +45,9 @@ export const event: EventConfig = {
     categories: ["Category A", "Category B"].map((name) => ({
       name,
       awards: [
-        { place: "1st Prize", amount: "600" },
-        { place: "2nd Prize", amount: "300" },
-        { place: "3rd Prize", amount: "150" },
+        { place: "1st Prize", amount: "800" },
+        { place: "2nd Prize", amount: "400" },
+        { place: "3rd Prize", amount: "200" },
       ],
     })),
   },
@@ -177,7 +177,7 @@ export const event: EventConfig = {
     { question: "What if I don't have a full team?", answer: "You'll need a complete team of 3 to 5 members before registering. Ask your friends, classmates or coursemates to join you!" },
     { question: "Can I join more than one team or category?", answer: "Each participant can join only one team, and each team can enter only one category." },
     { question: "Is there a limit on Advanced category registrations?", answer: "Yes. The Advanced category is limited to the first 100 eligible teams. Additional eligible teams will be placed on a waitlist." },
-    { question: "When and where does the event take place?", answer: "The Datathon runs from 30 January to 20 February 2027, with preliminary submissions due on 9 February. Workshops will take place online on 16 and 23 January." },
+    { question: "When and where does the event take place?", answer: "The Datathon runs from 30 January to 20 February 2027, with preliminary submissions due on 5 February. Workshops will take place online on 16 and 23 January." },
     { question: "What is the competition format?", answer: "There is a preliminary round followed by the Finale. The top five teams in each category will advance to present their solutions to a panel of judges." },
     { question: "How many times can we submit?", answer: "You can submit as many times as you like before the deadline. Only your latest submission received before the deadline will be considered for judging." },
   ],

@@ -19,7 +19,8 @@ export function EventTracks() {
                     <h3 className="track-title">{name} Dataset <span>({level})</span></h3>
                     <p className="sr-only">{challenge}</p>
                   </div>
-                  <Link className="track-arrow" href={`/tracks/${slug}`} aria-label={`Read the ${name} problem statement`}>
+                  <Link className="track-arrow" href={`/tracks/${slug}`}>
+                    More detail<span className="sr-only"> on the {name} problem statement</span>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                   </Link>
                 </div>
