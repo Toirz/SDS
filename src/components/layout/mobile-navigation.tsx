@@ -38,7 +38,7 @@ export function MobileNavigation({ links, children }: {
         {links.map(({ href, label }) => (
           <a key={href} href={href} onClick={() => {
             setOpen(false);
-            document.getElementById(href.slice(1))?.focus({ preventScroll: true });
+            document.getElementById(href.split("#")[1])?.focus({ preventScroll: true });
           }}>{label}<span aria-hidden="true">↗</span></a>
         ))}
         {children}

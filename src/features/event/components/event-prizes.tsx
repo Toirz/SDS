@@ -24,7 +24,7 @@ export function EventPrizes() {
   const { currency, amount, categories } = event.prizes;
   const digits = amount.replace(/,/g, "");
   return (
-    <section className="prizes" aria-labelledby="prizes-title">
+    <section id="prizes" tabIndex={-1} className="prizes" aria-labelledby="prizes-title">
       <Container className="prizes-inner">
         <RevealPrize className="prize-figure">
           <span className="prize-burst" aria-hidden="true">

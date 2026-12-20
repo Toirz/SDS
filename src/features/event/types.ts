@@ -24,11 +24,39 @@ export interface EventConfig extends RegistrationSettings {
   logo: { src: string; alt: string; width: number; height: number };
   navigation: { href: string; label: string }[];
   overview: { title: string };
-  tracks: { title: string; items: { name: string; level: string; description: string; challenge: string }[] };
+  tracks: { title: string; items: Track[] };
+  workshops: { title: string; intro: string; items: Workshop[] };
   milestones: { label: string; date: string; description: string }[];
   faq: { question: string; answer: string }[];
   registrationQuestion: string;
   registrationMessages: Record<RegistrationStatus, string>;
   contactQuestion: string;
   closing: { title: string; intro: string; contactLabel: string };
+}
+
+export interface Track {
+  slug: string;
+  name: string;
+  level: string;
+  description: string;
+  challenge: string;
+  statement: {
+    title: string;
+    partner: string;
+    overview: string[];
+  };
+}
+
+export interface Workshop {
+  name: string;
+  title: string;
+  host: string;
+  date: string;
+  format: string;
+  duration: string;
+  tone: "green" | "purple" | "orange";
+  summary: string;
+  audience?: string;
+  agenda?: { time: string; title: string; detail: string }[];
+  tools?: string[];
 }
