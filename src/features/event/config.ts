@@ -13,6 +13,8 @@ const dates = {
   end: "2027-02-20",
 };
 const prizeAmount = "2,800";
+// shortcut: both tracks still share the old single form; swap in each track's own form link.
+const sharedRegistrationUrl = "https://docs.google.com/forms/d/e/1FAIpQLSdu4_BHd9Aua3wc7cBTvlvC2P0KJeHwNw_lZVO8UYO1ft-jYg/viewform";
 
 export const event: EventConfig = {
   name: "NUS SDS Datathon 2027",
@@ -54,7 +56,6 @@ export const event: EventConfig = {
   contactEmail: "statistics.society@u.nus.edu",
   instagramUrl: "https://www.instagram.com/nus.sds/",
   sourcePostUrl: "https://www.instagram.com/p/DSr84_4EtkO/",
-  registrationUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdu4_BHd9Aua3wc7cBTvlvC2P0KJeHwNw_lZVO8UYO1ft-jYg/viewform",
   registrationStatus: "open",
   logo: {
     src: "/images/sds-logo.jpg",
@@ -79,6 +80,7 @@ export const event: EventConfig = {
         slug: "category-a",
         name: "Category A",
         level: "Beginner",
+        registrationUrl: sharedRegistrationUrl,
         description: "New to datathons? Start here. Explore a real-world dataset, build your confidence and put your fundamentals to work.",
         challenge: "How can a shipping company use historical fuel prices, vessel information and operational constraints to make reliable fuel purchasing decisions across 12 vessels, while accounting for uncertain future fuel prices and physical fuel shortages? Participants analyse six months of historical fuel prices, estimate short-term future prices and develop a fuel purchasing plan that balances cost efficiency with operational reliability.",
         statement: {
@@ -95,6 +97,7 @@ export const event: EventConfig = {
         slug: "category-b",
         name: "Category B",
         level: "Advanced",
+        registrationUrl: sharedRegistrationUrl,
         description: "Ready for a deeper challenge? Take on a more demanding dataset and push your analytical and modelling skills further.",
         challenge: "Can you build an AI system that answers real-world questions accurately and in a culturally appropriate way? Using the ATLAS Arena Seed Prompt Dataset and datasets from the ATLAS Data catalogue, the system should retrieve appropriate knowledge, generate grounded responses and provide reliable evidence.",
         statement: {

@@ -5,7 +5,8 @@ export interface RegistrationSettings {
   registrationStatus: RegistrationStatus;
 }
 
-export interface EventConfig extends RegistrationSettings {
+export interface EventConfig {
+  registrationStatus: RegistrationStatus;
   name: string;
   shortName: string;
   organizer: string;
@@ -38,6 +39,7 @@ export interface Track {
   slug: string;
   name: string;
   level: string;
+  registrationUrl: string | null;
   description: string;
   challenge: string;
   statement: {

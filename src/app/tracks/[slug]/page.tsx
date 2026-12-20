@@ -24,7 +24,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function TrackPage({ params }: Props) {
   const index = findTrack((await params).slug);
   if (index < 0) notFound();
-  const { name, level, challenge, statement } = event.tracks.items[index];
+  const track = event.tracks.items[index];
+  const { name, level, challenge, statement } = track;
   const advanced = index > 0;
   const tone = advanced ? "orange" : "green";
   const other = event.tracks.items[advanced ? 0 : 1];
@@ -38,7 +39,7 @@ export default async function TrackPage({ params }: Props) {
             <p className="section-label">{name} · {level}</p>
             <h1>{statement.title}</h1>
             <p className="statement-partner">Problem statement by <strong>{statement.partner}</strong></p>
-            <div className="hero-actions"><RegistrationCTA /><Link className="button button-secondary" href={`/tracks/${other.slug}`}>See {other.name} <span aria-hidden="true">→</span></Link></div>
+            <div className="hero-actions"><RegistrationCTA track={track} /><Link className="button button-secondary" href={`/tracks/${other.slug}`}>See {other.name} <span aria-hidden="true">→</span></Link></div>
           </div>
           <div className={`track-panel${advanced ? " track-panel-advanced" : ""}`} aria-hidden="true">
             <div className="track-stage">

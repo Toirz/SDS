@@ -1,13 +1,11 @@
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { event } from "@/features/event/config";
-import { getRegistrationState } from "@/features/event/registration";
 import { FAQItem } from "./faq-item";
 import { RegistrationCTA } from "./registration-cta";
 
 export function EventFAQ() {
-  const { href } = getRegistrationState(event);
-  const registrationMessage = event.registrationMessages[href ? "open" : event.registrationStatus === "closed" ? "closed" : "unavailable"];
+  const registrationMessage = event.registrationMessages[event.registrationStatus];
 
   return (
     <section id="faq" tabIndex={-1} className="section faq" aria-label="Frequently asked questions">

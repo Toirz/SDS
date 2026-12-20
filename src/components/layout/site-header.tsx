@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { event } from "@/features/event/config";
-import { RegistrationCTA } from "@/features/event/components/registration-cta";
 import { MobileNavigation } from "./mobile-navigation";
 
 function subscribeToScroll(onChange: () => void) {
@@ -83,8 +82,7 @@ export function SiteHeader() {
               <span className="sr-only">Switch to dark theme</span>
             </span>
           </button>
-          <div className="header-registration"><RegistrationCTA /></div>
-          <MobileNavigation links={event.navigation}><RegistrationCTA /></MobileNavigation>
+          <MobileNavigation links={event.navigation} />
         </div>
       </Container>
     </header>

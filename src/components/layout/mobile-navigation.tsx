@@ -1,11 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 
-export function MobileNavigation({ links, children }: {
-  links: { href: string; label: string }[];
-  children: ReactNode;
-}) {
+export function MobileNavigation({ links }: { links: { href: string; label: string }[] }) {
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -34,14 +31,13 @@ export function MobileNavigation({ links, children }: {
         {open ? "Close" : "Menu"}
         <span className={`menu-lines ${open ? "is-open" : ""}`} aria-hidden="true"><i /><i /></span>
       </button>
-      <nav id="mobile-menu" aria-label="Mobile navigation" hidden={!open}>
-        {links.map(({ href, label }) => (
-          <a key={href} href={href} onClick={() => {
-            setOpen(false);
-            document.getElementById(href.split("#")[1])?.focus({ preventScroll: true });
-          }}>{label}<span aria-hidden="true">↗</span></a>
-        ))}
-        {children}
+      <nav id="mobile-menu" aria-label="Mobile navigation" hidden={!open} onClick={(event) => {
+        const href = (event.target as Element).closest("a")?.getAttribute("href");
+        if (!href) return;
+        setOpen(false);
+        document.getElementById(href.split("#")[1])?.focus({ preventScroll: true });
+      }}>
+        {links.map(({ href, label }) => <a key={href} href={href}>{label}<span aria-hidden="true">↗</span></a>)}
       </nav>
     </div>
   );
