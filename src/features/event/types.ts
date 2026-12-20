@@ -26,7 +26,7 @@ export interface EventConfig extends RegistrationSettings {
   overview: { title: string };
   tracks: { title: string; items: Track[] };
   workshops: { title: string; intro: string; items: Workshop[] };
-  milestones: { label: string; date: string; description: string }[];
+  milestones: { label: string; date: string; description: string; href?: string }[];
   faq: { question: string; answer: string }[];
   registrationQuestion: string;
   registrationMessages: Record<RegistrationStatus, string>;

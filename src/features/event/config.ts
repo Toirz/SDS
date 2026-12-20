@@ -65,6 +65,7 @@ export const event: EventConfig = {
   navigation: [
     { href: "/#about", label: "About" },
     { href: "/#tracks", label: "Tracks" },
+    { href: "/workshops", label: "Workshops" },
     { href: "/#dates", label: "Key Dates" },
     { href: "/#faq", label: "FAQ" },
   ],
@@ -158,9 +159,9 @@ export const event: EventConfig = {
   milestones: [
     { label: "Registration opens", date: dates.registrationOpens, description: "Gather your team of 3 to 5 and register." },
     { label: "Registration closes", date: dates.registrationDeadline, description: "Last day to register, by 23:59." },
-    { label: "Online workshop 1", date: dates.workshopOne, description: "90 minutes with the NUS SDS team on libraries and modelling approaches for real-time data analysis and prediction." },
-    { label: "Online workshop 2", date: dates.workshopTwo, description: "Led by AI Singapore: about 45 minutes on frontier AI models and their limitations, plus 15 minutes of Q&A." },
-    { label: "Opening ceremony", date: dates.start, description: "At NUS. Problem statements are released, followed by an industry case sharing from Cargill." },
+    { label: "Online workshop 1", date: dates.workshopOne, href: "/workshops", description: "90 minutes with the NUS SDS team: from exploring data to forecasting and optimising decisions." },
+    { label: "Online workshop 2", date: dates.workshopTwo, href: "/workshops", description: "Led by AI Singapore: about 45 minutes on frontier AI models and their limitations, plus 15 minutes of Q&A." },
+    { label: "Opening ceremony", date: dates.start, href: "/workshops", description: "At NUS. Problem statements are released, followed by an industry case sharing from Cargill." },
     { label: "Submission deadline", date: dates.submissionDeadline, description: "Submit your code and supporting materials online by 23:59." },
     { label: "Finalists announced", date: dates.finalistsAnnounced, description: "The top 5 teams from each category, 10 teams in total, advance to the finale." },
     { label: "Finale and closing", date: dates.end, description: "At NUS. Finalists present to the judges, followed by the prize presentation." },
