@@ -4,9 +4,9 @@ import { facts } from "../facts";
 import { people } from "../formations";
 import { colors, T, useTick, window01 } from "../theme";
 
-const rules = [
-  { track: facts.trackA, color: colors.green, text: ["Every member in", "Year 1 or Year 2"] },
-  { track: facts.trackB, color: colors.orange, text: ["All undergraduate", "years"] },
+const tracks = [
+  { track: facts.trackA, color: colors.green },
+  { track: facts.trackB, color: colors.orange },
 ];
 
 export const Team = () => {
@@ -23,12 +23,12 @@ export const Team = () => {
         <Reveal from={T.team + 30} to={to + 2} style={{ fontWeight: 650 }}>At least one NUS student per team</Reveal>
         <Reveal from={T.team + 34} to={to + 3} style={{ color: colors.muted }}>Undergraduates from any major, at any university in Singapore</Reveal>
       </div>
-      {rules.map(({ track, color, text }, i) => (
-        <div key={track.slug} style={{ position: "absolute", left: 1370, top: 380 + i * 220 }}>
-          <Reveal from={T.team + 26 + i * 8} to={to + i}><Pill color={color}>{track.name}</Pill></Reveal>
-          <div style={{ marginTop: 16, ...heading(48), letterSpacing: "-0.03em", lineHeight: 1.15 }}>{text.map((line, k) => <Reveal key={line} from={T.team + 30 + i * 8 + k * 3} to={to + i + 1 + k}>{line}</Reveal>)}</div>
+      <div style={{ position: "absolute", left: 1370, top: 440 }}>
+        <div style={{ display: "flex", gap: 16 }}>
+          {tracks.map(({ track, color }, i) => <Reveal key={track.slug} from={T.team + 26 + i * 8} to={to + i}><Pill color={color}>{track.name}</Pill></Reveal>)}
         </div>
-      ))}
+        <div style={{ marginTop: 20, ...heading(48), letterSpacing: "-0.03em", lineHeight: 1.15 }}>{["Both open to all", "undergraduate years"].map((line, k) => <Reveal key={line} from={T.team + 38 + k * 3} to={to + 2 + k}>{line}</Reveal>)}</div>
+      </div>
     </AbsoluteFill>
   );
 };

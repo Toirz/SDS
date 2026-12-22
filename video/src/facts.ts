@@ -18,7 +18,7 @@ must(/English, Mandarin, Malay, Singlish/.test(trackB.statement.overview.join(" 
 must(trackA.statement.partner === "Cargill" && trackB.statement.partner === "AI Singapore", "partner logos");
 
 const eligibility = answer("Which category can my team join?");
-must(/every member is in Year 1 or Year 2/.test(eligibility) && /Advanced is open to all undergraduate years/.test(eligibility), "category eligibility");
+must(/both open to all undergraduate years/.test(eligibility), "category eligibility");
 must(/^3–5 members, including at least 1 NUS student$/.test(event.teamSize), "team size");
 must(/Undergraduate students from any discipline at universities in Singapore/.test(event.audience), "audience");
 must(/only one registration per team/.test(event.registrationMessages.open), "registration rule");

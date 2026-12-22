@@ -221,8 +221,7 @@ h3 { font-size: 1.25rem; line-height: 1.4; font-weight: 600; letter-spacing: -0.
 .track-title span { color: var(--muted); font-weight: 500; }
 .track-actions { display: flex; flex: none; flex-direction: column; align-items: stretch; gap: 0.625rem; }
 .track-arrow { display: inline-flex; justify-content: center; flex: none; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 1.125rem; border-radius: 999px; font-size: 0.9375rem; font-weight: 600; white-space: nowrap; background: var(--charcoal); color: var(--paper); transition: transform 160ms ease, background 160ms ease; }
-.track-actions .button-primary { border-radius: 999px; background: var(--paper); color: var(--charcoal); font-size: 0.9375rem; font-weight: 600; gap: 0.5rem; }
-.track-actions .button-primary:not(:disabled):is(:hover, :active) { background: var(--yellow); color: var(--ink); }
+.track-actions .button-primary { border-radius: 999px; font-size: 0.9375rem; font-weight: 600; gap: 0.5rem; }
 .track-arrow:hover { transform: translateX(2px); }
 .track-panel-advanced .track-arrow { background: var(--tone); color: var(--paper); }
 .track-arrow svg { width: 1.25rem; height: 1.25rem; }
