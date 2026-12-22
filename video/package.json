@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "studio": "remotion studio",
-    "render": "remotion render DatathonPromo out/datathon-promo-16x9.mp4",
+    "render": "remotion render DatathonPromo out/datathon-promo-16x9.mp4 --crf=27 --x264-preset=slow --concurrency=75%",
     "render:webm": "remotion render DatathonPromo out/datathon-promo-16x9.webm --codec=vp9",
-    "poster": "remotion still DatathonPromo out/datathon-promo-poster.jpg --frame=300",
+    "poster": "remotion still DatathonPromo out/datathon-promo-poster.jpg --frame=560",
     "publish": "npm run render && npm run poster && cp out/datathon-promo-16x9.mp4 ../public/videos/datathon-promo.mp4 && cp out/datathon-promo-poster.jpg ../public/videos/datathon-promo-poster.jpg",
     "typecheck": "tsc --noEmit"
   },

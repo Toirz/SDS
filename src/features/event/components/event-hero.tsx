@@ -29,7 +29,7 @@ export function EventHero() {
         <HeroVideo
           src="/videos/datathon-promo.mp4"
           poster="/videos/datathon-promo-poster.jpg"
-          label={`${event.name} promo video: two tracks, key dates, prizes and how to register.`}
+          label={`${event.name} promo video: the Category A and Category B challenges, key dates, team rules, prizes and the registration deadline.`}
         />
         <p className="hero-sponsors-label">Sponsored by</p>
         <ul className="hero-sponsors">

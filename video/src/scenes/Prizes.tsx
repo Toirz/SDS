@@ -1,55 +1,36 @@
-import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
+import { AbsoluteFill } from "remotion";
 import { event } from "../../../src/features/event/config";
-import { SceneTitle } from "../components/Header";
-import { colors, easeOut, progress, reveal, scenes } from "../theme";
+import { heading, Pill, Reveal } from "../components/Text";
+import { halfCentre, landedCash, PODIUM, steps } from "../formations";
+import { colors, T, useTick, window01 } from "../theme";
 
-const total = Number(event.prizes.amount.replace(/[^\d]/g, ""));
-
-const ICONS = [
-  // T-shirt
-  "M8 3 3 6l2 5 3-1v11h8V10l3 1 2-5-5-3a4 4 0 0 1-8 0Z",
-  // Cheque
-  "M2 6h20v12H2zM6 14h5M15 10h3M15 14h3",
-  // Meal
-  "M7 3v8m-3-8v4a3 3 0 0 0 6 0V3M7 11v10M17 3c-2 0-3 3-3 6s1 4 3 4v8",
-];
+const { currency, categories } = event.prizes;
 
 export const Prizes = () => {
-  const frame = useCurrentFrame();
-  const [start, end] = scenes.prizes;
-  if (frame < start || frame > end) return null;
-  const count = interpolate(frame, [start + 14, start + 54], [0, total], { easing: easeOut, extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const exit = progress(frame, end - 12, end);
-
+  const tick = useTick();
+  const [from, to] = [T.prizes + 18, T.cta];
   return (
-    <AbsoluteFill style={{ opacity: 1 - exit }}>
-      <SceneTitle frame={frame} start={start} end={end + 20} eyebrow="Prizes" title={event.prizes.intro} />
-      <div style={{ position: "absolute", left: 160, top: 470, width: 820, ...reveal(frame, start + 10, end + 20, 40) }}>
-        <div style={{ fontSize: 28, color: colors.muted, fontWeight: 500 }}>Total cash prizes</div>
-        <div style={{ display: "flex", alignItems: "baseline", gap: 20, marginTop: 4 }}>
-          <span style={{ fontSize: 48, fontWeight: 600, color: colors.yellow }}>{event.prizes.currency}</span>
-          <span style={{ fontSize: 220, fontWeight: 750, letterSpacing: "-0.06em", lineHeight: 1, color: colors.yellow, fontVariantNumeric: "tabular-nums" }}>
-            {Math.round(count).toLocaleString("en-US")}
-          </span>
-        </div>
-        <div style={{ marginTop: 18, fontSize: 30, color: colors.text }}>Across both tracks</div>
+    <AbsoluteFill>
+      <div style={{ position: "absolute", left: 120, top: 200, ...heading(96) }}>
+        <Reveal from={from} to={to}><span style={{ color: colors.yellow, fontVariantNumeric: "tabular-nums" }}>{currency} {landedCash(tick).toLocaleString("en-US")}</span> in cash.</Reveal>
       </div>
-      <div style={{ position: "absolute", left: 1060, right: 160, top: 470, display: "flex", flexDirection: "column" }}>
-        <div style={{ fontSize: 28, color: colors.muted, fontWeight: 500, ...reveal(frame, start + 20, end + 20, 20) }}>Also included</div>
-        {event.prizes.perks.map((perk, i) => (
-          <div key={perk.title} style={{ display: "flex", alignItems: "center", gap: 28, padding: "26px 0", borderBottom: i < event.prizes.perks.length - 1 ? `1px solid ${colors.line}` : "none", ...reveal(frame, start + 28 + i * 8, end + 20, 30) }}>
-            <div style={{ width: 72, height: 72, flex: "none", borderRadius: 16, background: colors.yellowSoft, border: `1px solid ${colors.yellowLine}`, display: "grid", placeItems: "center" }}>
-              <svg width={38} height={38} viewBox="0 0 24 24" fill="none" stroke={colors.yellow} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
-                <path d={ICONS[i] ?? ICONS[0]} />
-              </svg>
-            </div>
-            <div>
-              <div style={{ fontSize: 36, fontWeight: 650, letterSpacing: "-0.02em" }}>{perk.title}</div>
-              <div style={{ marginTop: 4, fontSize: 25, color: colors.muted }}>{perk.detail}</div>
-            </div>
+      <Reveal from={from + 8} to={to + 2} style={{ position: "absolute", left: 120, top: 326, fontSize: 36, color: colors.muted }}>Each category awards the same three prizes.</Reveal>
+      {steps.map((step, i) => {
+        // 3rd, 2nd, then 1st, as at a prize ceremony.
+        const pop = window01(tick, T.prizes + 56 - i * 6, to - 4, 18);
+        const size = [150, 112, 92][i];
+        return (
+          <div key={step.place} style={{ position: "absolute", left: step.x - 200, width: 400, bottom: 1080 - step.top + 16, textAlign: "center", opacity: pop, transform: `translateY(${(1 - pop) * 40}px)` }}>
+            <div style={{ fontSize: 36, fontWeight: 600, color: colors.muted }}>{step.place.replace(" Prize", "")}</div>
+            <div style={{ ...heading(size), color: i === 0 ? colors.yellow : colors.text }}>{step.amount}</div>
           </div>
-        ))}
-      </div>
+        );
+      })}
+      {categories.map((category, c) => (
+        <div key={category.name} style={{ position: "absolute", left: steps[0].x + halfCentre(c) - 150, width: 300, top: PODIUM.base + 26, textAlign: "center" }}>
+          <Reveal from={T.prizes + 34 + c * 5} to={to + c}><Pill color={[colors.green, colors.orange][c]}>{category.name}</Pill></Reveal>
+        </div>
+      ))}
     </AbsoluteFill>
   );
 };

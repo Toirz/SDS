@@ -8,12 +8,11 @@ Edit `src/features/event/config.ts`. `EventConfig` in `types.ts` checks the requ
 | --- | --- |
 | `name`, `shortName`, `organizer`, `year` | Identity, hero, header, footer and metadata |
 | `description` | Page description and basic Open Graph text |
-| `hero` | Tagline used by the promo video; the typed hero title uses `name` and highlights `year` |
 | `dates` | Registration window and event start/end used by the hero, overview and tests; the full schedule lives in the `dates` constant at the top of `config.ts` |
 | `venue`, `audience`, `teamSize`, `entryFee` | Overview facts |
-| `prizeAmount`, `prizes` | Total cash prize, per-category cash awards shown on the site (`categories`), and the perks list (`perks` and `intro` are used only by the promo video) |
+| `prizeAmount`, `prizes` | Total cash prize and per-category cash awards (`categories`) |
 | `overview`, `milestones` | Overview heading and the key dates timeline |
-| `tracks` | Track heading and Category A/B names, and levels for the track panels (descriptions are used by the promo video) |
+| `tracks` | Track heading and Category A/B names, and levels for the track panels |
 | `faq` | Factual questions and answers |
 | `registrationMessages` | FAQ text for validated registration state |
 | `closing` | Final call to action and contact copy |
@@ -24,7 +23,7 @@ Edit `src/features/event/config.ts`. `EventConfig` in `types.ts` checks the requ
 
 Keep dates as `YYYY-MM-DD`. The formatter fixes the timezone to UTC. Registration status never changes automatically with the date. Content follows the participant-facing parts of the Datathon Proposal AY26/27.
 
-When changing a fact, also check any manually written FAQ answer about that fact. The date answer is derived automatically; other answers are editable text. Keep all project text in English, including visitor-facing content, documentation, code comments and handoffs.
+After changing a fact shown in the promo video (dates, team rules, prizes, challenges), run `npm run publish` in `video/`. When changing a fact, also check any manually written FAQ answer about that fact. The date answer is derived automatically; other answers are editable text. Keep all project text in English, including visitor-facing content, documentation, code comments and handoffs.
 
 Publish only what participants need. Keep organiser-only proposal details off the site: partner finalisation, internal grading, informal rankings, shortlist sizes, tentative room numbers, per-item costs and unconfirmed partner or dataset names. Do not add unverified prize allocations.
 

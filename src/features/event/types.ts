@@ -12,13 +12,12 @@ export interface EventConfig {
   organizer: string;
   year: string;
   description: string;
-  hero: { motifCaption: string };
   audience: string;
   venue: string;
   teamSize: string;
   entryFee: string;
   dates: { registrationOpens: string; registrationDeadline: string; start: string; end: string };
-  prizes: { amount: string; currency: string; intro: string; perks: { title: string; detail: string }[]; categories: { name: string; awards: { place: string; amount: string }[] }[] };
+  prizes: { amount: string; currency: string; categories: { name: string; awards: { place: string; amount: string }[] }[] };
   contactEmail: string;
   instagramUrl: string;
   sourcePostUrl: string;
@@ -40,7 +39,6 @@ export interface Track {
   name: string;
   level: string;
   registrationUrl: string | null;
-  description: string;
   challenge: string;
   statement: {
     title: string;

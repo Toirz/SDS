@@ -1,60 +1,45 @@
-import { Easing, interpolate } from "remotion";
+import { Easing, interpolate, useCurrentFrame } from "remotion";
 
-export const FPS = 30;
+export const FPS = 60;
 export const WIDTH = 1920;
 export const HEIGHT = 1080;
-export const DURATION = 990;
+
+/** The whole video is timed in ticks of 1/30 s, whatever the frame rate. */
+export const useTick = () => (useCurrentFrame() * 30) / FPS;
+export const TICKS = 1290;
+
+/** Tick at which the dots start flowing into each formation. The last one returns to the opening noise, so the loop is seamless. */
+export const T = { price: 58, title: 176, a: 300, b: 492, dates: 700, team: 892, prizes: 1010, cta: 1148, loop: 1252 };
 
 // Mirrors the site's dark theme tokens in src/app/globals.css.
 export const colors = {
   bg: "#0a0d14",
-  surface: "#0d1118",
+  surface: "#141a26",
   text: "#ffffff",
-  muted: "#a3a3a3",
-  line: "#333333",
+  muted: "#a3a9b5",
+  dim: "#4a5367",
   yellow: "#ffdf57",
-  amber: "#efc52f",
-  orange: "#f08c0f",
-  yellowSoft: "#28230d",
-  yellowLine: "#5c4d20",
+  green: "#4dab9a", // Category A on the website
+  orange: "#ffa344", // Category B on the website
+  red: "#ff7369",
   ink: "#111111",
 };
 
-export const fontFamily = `Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif`;
-export const monoFamily = `"SFMono-Regular", Consolas, "Liberation Mono", monospace`;
+export const fontFamily = `Inter, "Segoe UI", Helvetica, Arial, sans-serif`;
 
 export const easeOut = Easing.bezier(0.16, 1, 0.3, 1);
 export const easeInOut = Easing.bezier(0.65, 0, 0.35, 1);
+export const easeFlow = Easing.bezier(0.6, 0, 0.12, 1);
 
-// Scene windows in frames (30 fps).
-export const scenes = {
-  noise: [0, 90],
-  signal: [90, 200],
-  logo: [200, 335],
-  tracks: [345, 482],
-  timeline: [487, 662],
-  facts: [667, 762],
-  prizes: [767, 882],
-  cta: [887, 990],
-} as const;
-
-const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-
-export function progress(frame: number, start: number, end: number, easing = easeOut) {
-  return interpolate(frame, [start, end], [0, 1], { ...clamp, easing });
+export function progress(tick: number, start: number, end: number, easing: (t: number) => number = easeOut) {
+  return interpolate(tick, [start, end], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing });
 }
+export const lerp = (a: number, b: number, p: number) => a + (b - a) * p;
 
-// Fade + rise in at `start`, fade + drift up out before `end`.
-export function reveal(frame: number, start: number, end: number, distance = 36, inDuration = 20, outDuration = 12) {
-  const enter = progress(frame, start, start + inDuration);
-  const exit = progress(frame, end - outDuration, end, easeInOut);
-  return {
-    opacity: enter * (1 - exit),
-    transform: `translateY(${(1 - enter) * distance - exit * distance * 0.5}px)`,
-  };
-}
+/** 0 → 1 → 0: grows in at `start`, leaves at `end`. */
+export const window01 = (tick: number, start: number, end: number, inFor = 16, outFor = 10) =>
+  progress(tick, start, start + inFor) * (1 - progress(tick, end, end + outFor, easeInOut));
 
-export function formatShortDate(value: string) {
-  return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })
-    .format(new Date(`${value}T00:00:00Z`));
+export function shortDate(value: string) {
+  return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${value}T00:00:00Z`));
 }

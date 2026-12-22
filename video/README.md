@@ -1,8 +1,13 @@
 # Datathon promo video (Remotion)
 
-A 33-second 16:9 promo for the competition site. Every fact on screen is read from
-`../src/features/event/config.ts`, so the video only shows public, participant-facing
-information and stays in sync with the website.
+A 43-second, 60 fps 16:9 promo for the competition site. There are no cuts: the same
+147 dots (`src/formations.ts`) flow from noise to a fuel price, the logo, Category A's vessels,
+Category B's evidence, the key dates, a team, the prizes and back, so the loop is seamless.
+Scene start times are in `T` in `src/theme.ts`.
+
+Every fact comes from `../src/features/event/config.ts`. Where the video rephrases the website,
+`src/facts.ts` checks the original wording and stops the render if it changed. The fuel price
+line and the chat answers are illustrations, not competition data.
 
 ```bash
 cd video

@@ -1,30 +1,25 @@
-import { useCurrentFrame } from "remotion";
+import { AbsoluteFill } from "remotion";
 import { event, formatEventDate } from "../../../src/features/event/config";
-import { colors, reveal, scenes } from "../theme";
-
-const handle = `@${event.instagramUrl.replace(/\/$/, "").split("/").pop()}`;
+import { heading, Reveal } from "../components/Text";
+import { facts } from "../facts";
+import { colors, T } from "../theme";
 
 export const CallToAction = () => {
-  const frame = useCurrentFrame();
-  const [start, end] = scenes.cta;
-  if (frame < start + 10) return null;
-  const line = (delay: number) => reveal(frame, start + 10 + delay, end, 40, 20, 22);
-  const open = event.registrationStatus === "open";
+  const [from, to] = [T.cta + 26, T.loop - 4];
   return (
-    <div style={{ position: "absolute", left: 1000, right: 120, top: 0, bottom: 0, display: "flex", flexDirection: "column", justifyContent: "center" }}>
-      <div style={{ fontSize: 30, fontWeight: 600, color: colors.yellow, ...line(0) }}>{event.name}</div>
-      <div style={{ marginTop: 18, fontSize: 104, fontWeight: 750, lineHeight: 1, letterSpacing: "-0.05em", ...line(4) }}>{event.closing.title}</div>
-      <div style={{ marginTop: 30, fontSize: 34, color: colors.muted, ...line(8) }}>
-        {open ? `Registration closes ${formatEventDate(event.dates.registrationDeadline)}.` : event.closing.intro}
+    <AbsoluteFill>
+      <div style={{ position: "absolute", left: 960, top: 0, bottom: 0, display: "flex", flexDirection: "column", justifyContent: "center" }}>
+        <Reveal from={from} to={to} style={{ fontSize: 42, fontWeight: 620, color: colors.yellow }}>{event.name}</Reveal>
+        <div style={{ marginTop: 22, ...heading(132) }}>
+          <Reveal from={from + 4} to={to + 1}>Register by</Reveal>
+          <Reveal from={from + 8} to={to + 2}>{formatEventDate(event.dates.registrationDeadline).replace(/ \d{4}$/, "")}.</Reveal>
+        </div>
+        <div style={{ marginTop: 36, fontSize: 40, lineHeight: 1.45, color: colors.muted }}>
+          <Reveal from={from + 14} to={to + 3}>One form per team.</Reveal>
+          <Reveal from={from + 17} to={to + 4}>Pick {facts.trackA.name} or {facts.trackB.name}.</Reveal>
+        </div>
+        <Reveal from={from + 23} to={to + 5} style={{ marginTop: 32, fontSize: 40, fontWeight: 650 }}>{facts.instagram}</Reveal>
       </div>
-      <div style={{ marginTop: 44, display: "flex", alignItems: "center", gap: 32, ...line(12) }}>
-        {open && (
-          <span style={{ padding: "22px 40px", borderRadius: 14, background: colors.yellow, color: colors.ink, fontSize: 34, fontWeight: 650 }}>
-            Register now →
-          </span>
-        )}
-        <span style={{ fontSize: 32, fontWeight: 500 }}>{handle}</span>
-      </div>
-    </div>
+    </AbsoluteFill>
   );
 };

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
+import { WorkshopMore } from "@/features/event/components/workshop-more";
 import { event, formatEventDate } from "@/features/event/config";
 
 export const metadata: Metadata = {
@@ -26,7 +27,8 @@ export default function WorkshopsPage() {
         <ol className="workshop-list">
           {event.workshops.items.map(({ name, title, host, date, format, duration, tone, summary, audience, agenda, tools }) => {
             // shortcut: summaries over ~300 chars are clamped to 3 lines; tune if one ever cuts too early or late.
-            const hasMore = Boolean(audience || agenda || tools) || summary.length > 300;
+            const isLong = summary.length > 300;
+            const hasMore = Boolean(audience || agenda || tools) || isLong;
             return (
               <li className="workshop" data-tone={tone} key={name}>
                 <div className="workshop-when">
@@ -45,10 +47,8 @@ export default function WorkshopsPage() {
                     </ul>
                   </div>
                   <h2>{title}</h2>
-                  <p className="workshop-summary">{summary}</p>
-                  {hasMore && (
-                    <details className="workshop-more">
-                      <summary><span className="workshop-more-open">More</span><span className="workshop-more-close">Less</span><span aria-hidden="true">↓</span></summary>
+                  {hasMore ? (
+                    <WorkshopMore summary={summary} clamp={isLong}>
                       {audience && <p className="workshop-note"><strong>Who it&apos;s for:</strong> {audience}</p>}
                       {agenda && (
                         <ol className="workshop-agenda" aria-label={`${name} agenda`}>
@@ -58,8 +58,8 @@ export default function WorkshopsPage() {
                         </ol>
                       )}
                       {tools && <ul className="workshop-facts" aria-label="Tools used">{tools.map((tool) => <li key={tool}>{tool}</li>)}</ul>}
-                    </details>
-                  )}
+                    </WorkshopMore>
+                  ) : <p className="workshop-summary">{summary}</p>}
                 </div>
               </li>
             );
