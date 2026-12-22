@@ -3,7 +3,7 @@ import type { EventConfig } from "./types";
 // Participant-facing facts from the Datathon Proposal AY26/27. Internal planning items
 // (partner finalisation, internal grading, room bookings, shortlist sizes) stay out of the site.
 const dates = {
-  registrationOpens: "2026-12-28",
+  registrationOpens: "2026-12-26",
   registrationDeadline: "2027-01-14",
   workshopOne: "2027-01-16",
   workshopTwo: "2027-01-23",

@@ -2,16 +2,16 @@ import Image from "next/image";
 import { Container } from "@/components/ui/container";
 import { event, formatEventDate } from "@/features/event/config";
 import { RegistrationCTA } from "./registration-cta";
+import { CargillLogo } from "./cargill-logo";
 import { HeroTitle } from "./hero-title";
 import { HeroVideo } from "./hero-video";
 
-// logo: file in public/images/sponsors with its intrinsic size; wordmark: the image already contains the name.
+// logo: file in public/images/sponsors with its intrinsic size. Cargill's own logo already contains the name.
 const sponsors = [
   { name: "AI SG", logo: { file: "aisg.png", width: 937, height: 724 } },
-  { name: "Cargill", logo: { file: "cargill.svg", width: 215, height: 96 }, wordmark: true },
+  { name: "Cargill" },
   { name: "gradSG" }, // shortcut: no public logo found, text only until the sponsor sends one
   { name: "Cloudflare", logo: { file: "cloudflare.svg", width: 24, height: 24 } },
-  { name: "OpenAI", logo: { file: "openai.svg", width: 24, height: 24 } },
 ];
 
 export function EventHero() {
@@ -33,10 +33,10 @@ export function EventHero() {
         />
         <p className="hero-sponsors-label">Sponsored by</p>
         <ul className="hero-sponsors">
-          {sponsors.map(({ name, logo, wordmark }) => (
-            <li key={name} data-wordmark={wordmark || undefined}>
-              {logo && <Image src={`/images/sponsors/${logo.file}`} width={logo.width} height={logo.height} alt={wordmark ? name : ""} unoptimized />}
-              {!wordmark && <span>{name}</span>}
+          {sponsors.map(({ name, logo }) => (
+            <li key={name}>
+              {logo && <Image src={`/images/sponsors/${logo.file}`} width={logo.width} height={logo.height} alt="" unoptimized />}
+              {name === "Cargill" ? <CargillLogo /> : <span>{name}</span>}
             </li>
           ))}
         </ul>
