@@ -174,12 +174,12 @@ button, a, summary { touch-action: manipulation; }
 .hero-sponsors-label { margin: clamp(3rem, 8svh, 5rem) 0 0.5rem; font-size: 0.875rem; color: var(--muted); }
 /* Only the logo row sticks to the viewport bottom until scrolled into place; shadow+clip-path paint a full-bleed backdrop. */
 .hero-sponsors { position: sticky; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.375rem clamp(1.25rem, 4vw, 3rem); width: 100%; margin: 0; padding: 0.5rem 0; list-style: none; background: var(--paper); box-shadow: 0 0 0 100vmax var(--paper); clip-path: inset(0 -100vmax); }
-.hero-sponsors li { display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-display); font-size: clamp(1.125rem, 2vw, 1.5rem); font-weight: 700; letter-spacing: -0.02em; }
+.hero-sponsors li { display: flex; align-items: center; }
 /* Logos keep their brand colours: Cargill must stay in its primary green-leaf version next to partners (guidelines p. 25). */
-.hero-sponsors img { display: block; height: 1.2em; width: auto; }
-.hero-sponsors .sponsor-wordmark { height: auto; max-width: 90px; max-height: 2.75rem; }
-/* Casio's own banners use an all-white wordmark where the blue would not read (e.g. CASIO x A.P.C.). */
-:root:not([data-theme="light"]) .hero-sponsors img[src$="casio.svg"] { filter: brightness(0) invert(1); }
+/* Blue or black lettering does not read on the dark background, so these swap to white lettering. */
+:root:not([data-theme="light"]) .hero-sponsors img[src$="casio.png"] { content: url("/images/sponsors/casio-white.png"); }
+:root:not([data-theme="light"]) .hero-sponsors img[src$="cloudflare.png"] { content: url("/images/sponsors/cloudflare-white.png"); }
+:root:not([data-theme="light"]) .hero-sponsors img[src$="impact-mints.png"] { content: url("/images/sponsors/impact-mints-white.png"); }
 /* Cargill guidelines pp. 9, 12: approved colours at full strength, at least 90px wide (used here to balance the other logos), clear space of one "i" height (a fifth of the width). The row gap covers part of it. */
 .cargill-logo { --width: 90px; display: block; width: var(--width); height: auto; margin-block: calc(var(--width) / 5 - 0.375rem); color: #ffffff; }
 :root[data-theme="light"] .cargill-logo { color: #000000; }

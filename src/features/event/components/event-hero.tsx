@@ -6,15 +6,14 @@ import { CargillLogo } from "./cargill-logo";
 import { HeroTitle } from "./hero-title";
 import { HeroVideo } from "./hero-video";
 
-// logo: file in public/images/sponsors with its intrinsic size. wordmark: the logo already contains the name, as does Cargill's.
+// Official files from the sponsors, cropped to the artwork; width and height are the displayed size. Dark-theme versions are in globals.css.
 const sponsors = [
-  { name: "AI SG", logo: { file: "aisg.png", width: 937, height: 724 } },
   { name: "Cargill" },
-  { name: "gradSG" }, // shortcut: no public logo found, text only until the sponsor sends one
-  { name: "Cloudflare", logo: { file: "cloudflare.svg", width: 24, height: 24 } },
-  { name: "Casio", logo: { file: "casio.svg", width: 227, height: 43, wordmark: true } },
-  // Without the "Product of Germany" line, as on the brand's own banners (e.g. with Kakao Friends).
-  { name: "Impact Mints", logo: { file: "impact-mints.png", width: 170, height: 100, wordmark: true } },
+  { name: "AI Singapore", logo: { file: "aisg.png", width: 150, height: 26 } },
+  { name: "Casio", logo: { file: "casio.png", width: 106, height: 20 } },
+  { name: "gradSingapore", logo: { file: "gradsg.png", width: 131, height: 28 } },
+  { name: "Cloudflare", logo: { file: "cloudflare.png", width: 105, height: 36 } },
+  { name: "Impact Mints", logo: { file: "impact-mints.png", width: 58, height: 46 } },
 ];
 
 export function EventHero() {
@@ -38,8 +37,7 @@ export function EventHero() {
         <ul className="hero-sponsors">
           {sponsors.map(({ name, logo }) => (
             <li key={name}>
-              {logo && <Image src={`/images/sponsors/${logo.file}`} width={logo.width} height={logo.height} className={logo.wordmark ? "sponsor-wordmark" : undefined} alt={logo.wordmark ? name : ""} unoptimized />}
-              {name === "Cargill" ? <CargillLogo /> : !logo?.wordmark && <span>{name}</span>}
+              {logo ? <Image src={`/images/sponsors/${logo.file}`} width={logo.width} height={logo.height} alt={name} unoptimized /> : <CargillLogo />}
             </li>
           ))}
         </ul>

@@ -9,13 +9,8 @@ import { colors, progress, T, useTick, window01 } from "../theme";
 
 // Cargill guidelines pp. 9, 12, 13: white wordmark with the green leaf on dark, about 4% of the frame's diagonal high,
 // clear space of a fifth of the width (the 38px gap beside it).
-const cargill = <div style={{ width: 189, height: 88, flexShrink: 0, color: "#ffffff" }}><CargillLogo /></div>;
-// The logo file is only the tree, so the name stays next to it, as on the website.
-const aiSingapore = (
-  <div style={{ display: "flex", alignItems: "center", gap: 18, height: 88, fontSize: 40, fontWeight: 650, letterSpacing: "-0.02em", color: colors.text }}>
-    <Img src={staticFile("images/sponsors/aisg.png")} style={{ height: 80 }} />{facts.trackB.statement.partner}
-  </div>
-);
+const cargill = <div style={{ width: 189, height: 92, flexShrink: 0, color: "#ffffff" }}><CargillLogo /></div>;
+const aiSingapore = <Img src={staticFile("images/sponsors/aisg.png")} style={{ height: 66, marginBlock: 13 }} />;
 
 /** Both categories share this column: every line of B rolls in as the same line of A rolls out. */
 const Intro = ({ track, color, logo, title, details, from, to }: { track: Track; color: string; logo: React.ReactNode; title: string[]; details: string[]; from: number; to: number }) => (
